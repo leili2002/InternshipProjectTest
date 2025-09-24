@@ -1,26 +1,30 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using Namava.Internship.Core.Solvers;
 using Namava.Internship.Core.Interface;
 
-namespace Namava.Internship.Test
+namespace Namava.Internship.Core.Test
 {
     public class BruteForceSolverTests
     {
         private readonly ISolver _solver = new BruteForceSolver();
 
-        // Helper to compare pairs regardless of order
+        
         private void AssertPairsEqual(List<int[]> expected, List<int[]> actual)
         {
-            Assert.Equal(expected.Count, actual.Count);
-
-            foreach (var pair in expected)
+            var normalize = new Func<int[], string>(pair =>
             {
-                Assert.Contains(actual, r =>
-                    (r[0] == pair[0] && r[1] == pair[1]) ||
-                    (r[0] == pair[1] && r[1] == pair[0]));
-            }
+                var p = (int[])pair.Clone();
+                Array.Sort(p);
+                return string.Join(",", p);
+            });
+
+            var expectedSet = new HashSet<string>(expected.Select(normalize));
+            var actualSet = new HashSet<string>(actual.Select(normalize));
+
+            Assert.Equal(expectedSet, actualSet);
         }
 
         [Fact]
@@ -46,13 +50,14 @@ namespace Namava.Internship.Test
 
             AssertPairsEqual(expected, result);
         }
-
+        
         [Fact]
         public void TwoSum_NegativeAndPositive_ReturnsCorrectPairs()
         {
             int[] nums = { -1, 2, 3, -2 };
             int target = 1;
-            var expected = new List<int[]> { new[] { 0, 2 }, new[] { 1, 3 } };
+            // ✅ Correct expected pairs
+            var expected = new List<int[]> { new[] { 0, 1 }, new[] { 2, 3 } };
             var result = _solver.TwoSum(nums, target);
             AssertPairsEqual(expected, result);
         }
@@ -63,7 +68,11 @@ namespace Namava.Internship.Test
         {
             int[] nums = { 1, 1, 2, 2 };
             int target = 3;
-            var expected = new List<int[]> { new[] { 0, 2 }, new[] { 0, 3 }, new[] { 1, 2 }, new[] { 1, 3 } };
+            var expected = new List<int[]>
+            {
+                new[] { 0, 2 }, new[] { 0, 3 },
+                new[] { 1, 2 }, new[] { 1, 3 }
+            };
 
             var result = _solver.TwoSum(nums, target);
 
@@ -140,4 +149,5 @@ namespace Namava.Internship.Test
         }
     }
 }
+
 

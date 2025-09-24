@@ -108,8 +108,12 @@ namespace Namava.Internship.Test
         {
             int[] nums = { -1, 2, 3, -2 };
             int target = 1;
-            var expected = new List<int[]> { new[] { 0, 2 }, new[] { 1, 3 } };
+
+            // ✅ Correct expected pairs
+            var expected = new List<int[]> { new[] { 0, 1 }, new[] { 2, 3 } };
+
             var result = _solver.TwoSum(nums, target);
+
             AssertPairsEqual(expected, result);
         }
 

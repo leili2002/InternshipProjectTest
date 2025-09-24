@@ -101,3 +101,4 @@
 /home/p-azadeh/RiderProjects/ConsoleApp1/Namava.internship.Core.Test/obj/Debug/net8.0/Namava.internship.Core.Test.pdb
 /home/p-azadeh/RiderProjects/ConsoleApp1/Namava.internship.Core.Test/obj/Debug/net8.0/Namava.internship.Core.Test.genruntimeconfig.cache
 /home/p-azadeh/RiderProjects/ConsoleApp1/Namava.internship.Core.Test/obj/Debug/net8.0/ref/Namava.internship.Core.Test.dll
+/home/p-azadeh/RiderProjects/ConsoleApp1/Namava.internship.Core.Test/obj/Debug/net8.0/Namava.internship.Core.Test.sourcelink.json

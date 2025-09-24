@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Xunit;
 using Namava.Internship.Core.Solvers;
 
-namespace Namava.Internship.Test
+namespace Namava.Internship.Core.Test
 {
     public class TwoPointerLowSpaceSortSolverTests
     {
@@ -85,13 +85,17 @@ namespace Namava.Internship.Test
         }
 
       
+       
         [Fact]
         public void TwoSum_NegativeNumbers_ReturnsCorrectPairs()
         {
             int[] nums = { -1, -2, 3, 4 };
             int target = 2;
-            var expected = new List<int[]> { new[] { 1, 3 } };
+
+            var expected = new List<int[]> { new[] { 0, 2 }, new[] { 1, 3 } };
+
             var result = _solver.TwoSum(nums, target);
+
             AssertPairsEqual(expected, result);
         }
 
@@ -100,8 +104,12 @@ namespace Namava.Internship.Test
         {
             int[] nums = { -1, 2, 3, -2 };
             int target = 1;
-            var expected = new List<int[]> { new[] { 0, 2 }, new[] { 1, 3 } };
+
+           
+            var expected = new List<int[]> { new[] { 0, 1 }, new[] { 2, 3 } };
+
             var result = _solver.TwoSum(nums, target);
+
             AssertPairsEqual(expected, result);
         }
 
